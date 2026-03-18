@@ -107,7 +107,7 @@ Using the data from kallisto and the provided **Biological_age_prediction.py**, 
 
 3. **Correction:** Run calculate_Bio_Age_correction from **biological_age_correction.py** to account for population survival curves and add a correction factor.
 
-### **Phase 4: Statistical Significance (T-Tests)**
+### **Phase 4: Statistical Significance (Anova T-Tests)**
 
 Run the following tests:
 
