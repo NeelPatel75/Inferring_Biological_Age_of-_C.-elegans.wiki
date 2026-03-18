@@ -119,7 +119,7 @@ Run the following tests:
 
 - Tukey test will be computed with Python's Statsmodels library v.0.10.1.
 
-![](/images/Klx_Image_1.png)
+<img width="756" height="1694" alt="image" src="https://github.com/user-attachments/assets/203d6407-b290-49da-b22f-f3627bd969a6" />
 
 ## **3. Data files information**
 
