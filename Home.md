@@ -130,6 +130,7 @@ Run the following tests:
 | BitAge_v2_coefficients.csv | WormBaseID, ElasticNet_Coef | Used to help get a more accurate reading | 
 | bio_age_example.csv | Run (with SRR number), Biological age in hours  | The final data used for the t-test. |
 
+**Designated Roles** 
 
 **PROJECT SETUP and DATA COLLECTION (Manel)**
 
@@ -149,15 +150,15 @@ Run the following tests:
 
 5. RNA-seq data (GSE262626 dataset) (**EVERYONE**)
 
-6. Reference Transcriptome (*C. elegans* reference file) (this is the what RNA-seq reads will be compared against)
+6. Reference Transcriptome (*C. elegans* reference file) (this is what RNA-seq reads will be compared against)
 
-4. Place the files because  Python scripts in the Scripts/ folder will need to know the exact path to the raw data in the Data/ folder. The goal is to organize it so the code can find the files easily.
+4. Place the Python scripts in the Scripts/ folder, which will need to know the exact path to the raw data in the Data/ folder. The goal is to organize it so the code can find the files easily.
 
 **RNA-seq PROCESSING WITH KALLISTO (Neel)**: this turns raw data into usable numbers
 
-5. Build the Kallisto index: essentially by doing so we are creating a searchable "index" of the reference transcriptome. This makes the next step incredibly fast. We only have to do this once.
+5. Build the Kallisto index: essentially, by doing so, we are creating a searchable "index" of the reference transcriptome. This makes the next step incredibly fast. We only have to do this once.
 
-6. **Run Kallisto Quantification:** We will run Kallisto on *each* sample's FastQ file (LOL) meaning we will have to do it **19 times**, once for each of the 19 samples in the GSE262626 dataset
+6. **Run Kallisto Quantification:** We will run Kallisto on *each* sample's FastQ file, meaning we will have to do it **19 times**, once for each of the 19 samples in the GSE262626 dataset
 
 7. The program will:
 
@@ -173,15 +174,15 @@ Run the following tests:
 
 7. We will create an Expression Matrix. We will write a script to combine the individual gene expression files from Kallisto into one large table (the matrix). The rows will be genes, and the columns will be your different samples.
 
-8. We will then run the AgingClock Model. The expression matrix becomes the input for the AgingClock in order to work the tool
+8. We will then run the AgingClock Model. The expression matrix becomes the input for the AgingClock to work the tool
 
-9. Output file will be produced which will then contain the predicted biological age for each of our samples
+9. The output file will be produced, which will then contain the predicted biological age for each of our samples
 
 **STATISTICAL ANALYSIS AND VISUALIZATION (Farah):**
 
 10. We will create a Metadata File that will be essential for statistical comparison. This table will list each sample ID and the group it belongs to.
 
-11. We will build a python script to load the biological ages and metadata files. We will then use the scipy.stats.ttest_ind function to compare the groups. This will essentially give us the p-value, which will ultimately tell us if the age between the groups is statistically different
+11. We will build a Python script to load the biological ages and metadata files. We will then use the scipy.stats.The ttest_ind function to compare the groups. This will essentially give us the p-value, which will ultimately tell us if the age between the groups is statistically different
 
 12. Create Visual. Probably a box plot so that we can compare the biological ages between groups.
 
