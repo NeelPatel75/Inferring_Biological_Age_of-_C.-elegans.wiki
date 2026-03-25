@@ -28,7 +28,7 @@ Goals:
 
 - Process RNA-seq data by quantifying gene expression from the GSE262626 dataset
 
-- Compare the predicted biological gene between the xol-1 mutants and the control samples
+- Compare the predicted biological age between the xol-1 mutants and the control samples
 
 - Evaluate differences in biological age between developmental stages, such as the embryo and larvae
 
@@ -188,11 +188,11 @@ Run the following tests:
 
 | Week | Day | Notable Dates | Manel | Neel  | Farah |
 |---|---|---|---|---|---|
-| Week 1  | March 11 | Groups assigned, begin Design Doc | Create GitHub repo and project directory structure | Review AgingClock GitHub repo and identify required inputs | Research biological background of transcriptomic aging clocks and do overview |
+| Week 1  | March 11 | Groups assigned, begin Design Doc | Create GitHub repo and project directory structure | Review AgingClock GitHub repo and identify required inputs | Research biological background of transcirptomic aging clocks and do overview |
 | Week 1  | March 13 | Group work: Design Doc + Presentation prep | Draft workflow diagram and preprocessing pipeline description + slides that go with information | Draft Implementation plan slides  | Draft introduction slides |
 | Week 2  | March 18 | Design Document Due + Initial Group Presentation | Present  | Present  | Present  |
 | Week 2 | March 20  | Incorporate Feedback from Presentation | Update project plan and workflow diagrams based on feedback. | Refine technical implementation plan based on feedback. | Update introduction and goals based on feedback. |
-| Week 3  | March 25 | Group Work | Write the script to automatically download the raw data files. | Write the script that uses Kallisto to measure gene activity from a data file. | Create a spreadsheet that organizes the samples and describes what each one is (for example:, mutant, control). |
+| Week 3  | March 25 | Group Work | Write the script to automatically download the raw data files. | Write the script that uses Kallisto to measure gene activity from a data file. | Create test data files that can be uploaded to GitHub |
 | Week 3 | March 27  | DUE 4:00 PM: Repo Check #1 | Add the data download script and project diagram to the GitHub folder. | Add the gene activity script to the GitHub folder for review. | Add the sample description spreadsheet and the main project README file to GitHub. |
 | Week 4  | April 1  | Progress Presentation | Finish and test the data download script. Create slides showing a diagram of the project's steps. | Give 5-min presentation. Finish and test the gene activity script. Create slides explaining how gene activity is measured. | Give 5-min presentation. Create slides on our overall progress and what's next. |
 | Week 4  | April 3  | No class: EASTER BREAK | - | - | - |
