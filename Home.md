@@ -87,6 +87,8 @@ Use Kallisto?s pseudo-alignment to map reads from **GSE262626**.
 
 - **Output:** CSV file called GSE65765_CPM.csv, which contains a matrix of transcript abundances (TPM/Est_counts).
 
+**correction** These processed features will be used for downstream statistical analysis and group comparisons in Phase 3.
+
 ### **Phase 2: Data Integration in VS Code**
 
 The Kallisto outputs will be aggregated into a single CSV where rows are **WormBaseIDs** and columns are **Samples**.
@@ -106,6 +108,7 @@ Using the data from kallisto and the provided **Biological_age_prediction.py**, 
 2. **Clock Application:** Multiply the binary matrix by the Elastic Net coefficients from **Predictor_Genes.csv** and add the intercept (103.546).
 
 3. **Correction:** Run calculate_Bio_Age_correction from **biological_age_correction.py** to account for population survival curves and add a correction factor.
+**Correction** Kaplan–Meier survival curves will be generated for xol-1 and control groups to assess differences in lifespan.
 
 ### **Phase 4: Statistical Significance (Anova T-Tests)**
 
@@ -120,6 +123,8 @@ Run the following tests:
 - Tukey test will be computed with Python's Statsmodels library v.0.10.1.
 
 <img width="756" height="1694" alt="image" src="https://github.com/user-attachments/assets/203d6407-b290-49da-b22f-f3627bd969a6" />
+
+**Correction** Statistical Analysis for comparisons between two groups, two-sample t-tests will be used. For comparisons involving three or more groups, one-way ANOVA will be performed followed by Tukey post hoc tests to adjust for multiple comparisons. For lifespan analysis, Kaplan–Meier survival curves will be compared using the log-rank test.
 
 ## **3. Data files information**
 
