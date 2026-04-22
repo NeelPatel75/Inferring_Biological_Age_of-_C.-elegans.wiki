@@ -105,6 +105,7 @@ The Kallisto outputs will be aggregated into a single CSV where rows are **WormB
 - **Filtering:** Make sure the WBG prefix is used to match the BiT predictor requirements.
 
 - This can be done using **pandas** and **os** in Python. 
+**Update**
 **Additional Processing Steps:**
 - Transcript-level expression values are collapsed to gene-level expression by grouping transcripts with the same WBGene_ID and summing their TPM values.
 - All sample files (*_final.csv) are merged into a single matrix where:
