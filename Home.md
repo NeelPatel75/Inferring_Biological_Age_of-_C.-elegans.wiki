@@ -77,7 +77,7 @@ The pipeline is designed as a Python-based workflow that can be executed in Visu
 
 Install Kallisto using the manual.
 
-Use Kallisto?s pseudo-alignment to map reads from **GSE262626**.
+Use Kallisto's pseudo-alignment to map reads from **GSE262626**.
 
 - **Input:** **GSE262626,** which contains transcriptome data, specifically RNA-seq data in a FASTQ format.  
 
@@ -89,7 +89,7 @@ Use Kallisto?s pseudo-alignment to map reads from **GSE262626**.
 
 **correction** These processed features will be used for downstream statistical analysis and group comparisons in Phase 3.
 
-**Update:** After running kallisto quant, each sample generates an abundance.tsv file containing transcript-level expression values. A post-processing step maps each target_id (transcript) to its corresponding WormBase gene ID (WBGene_ID) using the GFF3 annotation file.This mapping ensures compatibility with downstream gene-level analysis required for the BiT age model.
+**Update:** After running kallisto quant, each sample generates an abundance.tsv file containing transcript-level expression values. A post-processing step maps each target_id (transcript) to its corresponding WormBase gene ID (WBGene_ID) using the GFF3 annotation file. This mapping ensures compatibility with downstream gene-level analysis required for the BiT age model.
 A cleaned output file {SRR}_final.csv is generated for each sample containing:
      -target_id
      -WBGene_ID
@@ -130,13 +130,15 @@ Using the data from kallisto and the provided **Biological_age_prediction.py**, 
 
 Run the following tests:
 
-- *xol-1* Mutants vs. Wild-Type (Control).
+- WT Embryo vs WT Larvae (L1) (Control)
 
-- Embryos vs. Larvae (Developmental validation).
+- Embryos vs. L1 (Developmental validation).
+
+- WT vs xol-1 mutant for both stages 
+
+- WT vs xol-1 in general 
 
 - We use Python's pingouin library v.0.3.3. to determine if the p-value < 0.05.
-
-- Tukey test will be computed with Python's Statsmodels library v.0.10.1.
 
 **Correction** Statistical Analysis for comparisons between two groups, two-sample t-tests will be used. For comparisons involving three or more groups, one-way ANOVA will be performed, followed by Tukey post hoc tests to adjust for multiple comparisons. For lifespan analysis, Kaplan–Meier survival curves will be compared using the log-rank test.
 
@@ -149,9 +151,10 @@ Run the following tests:
 | Table/File | Key Columns | Purpose |
 |---|---|---|
 | Predictor_Genes.csv | WormBaseID, ElasticNet_Coef | The weights of the aging clock. |
-| GSE65765_CPM.csv | target_id, tpm, est_counts | Output from Kallisto. |
+| GSE65765_CPM.csv | WormBaseID, tpm, est_counts | Output from Kallisto. |
 | BitAge_v2_coefficients.csv | WormBaseID, ElasticNet_Coef | Used to help get a more accurate reading | 
 | bio_age_example.csv | Run (with SRR number), Biological age in hours  | The final data used for the t-test. |
+| transcript_map.csv | WormBase ID, TargetID | map to link the two forms of ID |
 
 **Designated Roles** 
 
