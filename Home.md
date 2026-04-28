@@ -138,10 +138,11 @@ Run the following tests:
 
 - Tukey test will be computed with Python's Statsmodels library v.0.10.1.
 
+**Correction** Statistical Analysis for comparisons between two groups, two-sample t-tests will be used. For comparisons involving three or more groups, one-way ANOVA will be performed, followed by Tukey post hoc tests to adjust for multiple comparisons. For lifespan analysis, Kaplan–Meier survival curves will be compared using the log-rank test.
+
 <img width="292" height="490" alt="Screenshot 2026-04-27 at 11 36 43 PM" src="https://github.com/user-attachments/assets/fd30d14e-c281-40b9-89c0-cef3b73de10c" />
 
 
-**Correction** Statistical Analysis for comparisons between two groups, two-sample t-tests will be used. For comparisons involving three or more groups, one-way ANOVA will be performed followed by Tukey post hoc tests to adjust for multiple comparisons. For lifespan analysis, Kaplan–Meier survival curves will be compared using the log-rank test.
 
 ## **3. Data files information**
 
