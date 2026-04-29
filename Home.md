@@ -88,7 +88,7 @@ Note: the .gff3 and .fa file are used to make the transcript map and index which
 - **Step 2:** kallisto quant processes each sample, outputting an abundance.tsv file.
 
 - **Output:**  Each sample generates an abundance.tsv file containing transcript-level expression values. A post-processing step maps each target_id (transcript) to its corresponding WormBase gene ID (WBGene_ID) using the GFF3 annotation file. This mapping ensures compatibility with downstream gene-level analysis required for the BiT age model.
-A cleaned output file {SRR}_final.csv is generated for each sample containing:
+- A cleaned output file {SRR}_final.csv is generated for each sample containing:
      -target_id
      -WBGene_ID
      -tpm
@@ -96,14 +96,20 @@ A cleaned output file {SRR}_final.csv is generated for each sample containing:
 
 ### **Phase 2: Data Integration in VS Code**
 - **Input**: kallisto_outputs.csv 
+
 - The Kallisto outputs will be aggregated into a single CSV where rows are **WormBaseIDs** and columns are **Samples**.
+
 - Transcript-level expression values are collapsed to gene-level expression by grouping transcripts with the same WBGene_ID and summing their TPM values.
+
 - All sample files (*_final.csv) are merged into a single matrix where:
      Rows = genes
      Columns = samples
-- Only genes present in the Predictor_Genes.csv file are retained for downstream analysis.
+- Only genes present in the Predictor_Genes.csv file are retained for downstream analysis.\
+
 - Missing gene values in any sample are filled with 0 to maintain matrix consistency.
+
 - Gene expression values are normalized to Counts Per Million (CPM) by dividing each gene’s expression by the total expression of its sample and multiplying by 1,000,000.
+
 - **Output**: GSE65765_CPM.csv
 
 ### **Phase 3: The BiT Age Prediction**
