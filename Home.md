@@ -79,17 +79,15 @@ Install Kallisto using the manual.
 
 Use Kallisto's pseudo-alignment to map reads from **GSE262626**.
 
-- **Input:** **GSE262626,** which contains transcriptome data, specifically RNA-seq data in a FASTQ format.  
+- **Input:** transcript_map.csv, sample_data.csv, celegans_index.idx, caenorhabditis_elegans.PRJNA13758.WBPS19.mRNA_transcripts.fa, caenorhabditis_elegans.PRJNA13758.WBPS19.annotations.gff3". 
+
+Note: the .gff3 and .fa file are used to make the transcript map and index which have already been done for the user and therefore are not needed, but present for documentational purposes.    
 
 - **Step 1:** kallisto index creates a searchable de Bruijn graph.
 
 - **Step 2:** kallisto quant processes each sample, outputting an abundance.tsv file.
 
-- **Output:** CSV file called GSE65765_CPM.csv, which contains a matrix of transcript abundances (TPM/Est_counts).
-
-**correction** These processed features will be used for downstream statistical analysis and group comparisons in Phase 3.
-
-**Update:** After running kallisto quant, each sample generates an abundance.tsv file containing transcript-level expression values. A post-processing step maps each target_id (transcript) to its corresponding WormBase gene ID (WBGene_ID) using the GFF3 annotation file. This mapping ensures compatibility with downstream gene-level analysis required for the BiT age model.
+- **Output:**  Each sample generates an abundance.tsv file containing transcript-level expression values. A post-processing step maps each target_id (transcript) to its corresponding WormBase gene ID (WBGene_ID) using the GFF3 annotation file. This mapping ensures compatibility with downstream gene-level analysis required for the BiT age model.
 A cleaned output file {SRR}_final.csv is generated for each sample containing:
      -target_id
      -WBGene_ID
@@ -97,16 +95,8 @@ A cleaned output file {SRR}_final.csv is generated for each sample containing:
 - Kallisto is run with 100 bootstrap samples to improve statistical reliability of expression estimates.
 
 ### **Phase 2: Data Integration in VS Code**
-
-The Kallisto outputs will be aggregated into a single CSV where rows are **WormBaseIDs** and columns are **Samples**.
-
-- **Conversion:** Raw counts must be normalized to CPM.
-
-- **Filtering:** Make sure the WBG prefix is used to match the BiT predictor requirements.
-
-- This can be done using **pandas** and **os** in Python. 
-**Update**
-**Additional Processing Steps:**
+- **Input**: kallisto_outputs.csv 
+- The Kallisto outputs will be aggregated into a single CSV where rows are **WormBaseIDs** and columns are **Samples**.
 - Transcript-level expression values are collapsed to gene-level expression by grouping transcripts with the same WBGene_ID and summing their TPM values.
 - All sample files (*_final.csv) are merged into a single matrix where:
      Rows = genes
@@ -114,21 +104,25 @@ The Kallisto outputs will be aggregated into a single CSV where rows are **WormB
 - Only genes present in the Predictor_Genes.csv file are retained for downstream analysis.
 - Missing gene values in any sample are filled with 0 to maintain matrix consistency.
 - Gene expression values are normalized to Counts Per Million (CPM) by dividing each gene’s expression by the total expression of its sample and multiplying by 1,000,000.
+- **Output**: GSE65765_CPM.csv
 
 ### **Phase 3: The BiT Age Prediction**
 
-Using the data from kallisto and the provided **Biological_age_prediction.py**, do the following:
+- **Input**: GSE65765_CPM.csv, Predictor_Genes.csv, BitAge_v2_coefficients.csv
 
 1. **Binarization:** For each sample, calculate the median gene expression. Genes expressed above the median are assigned **1**, and those below are assigned **0**. This removes noise from varying sequencing depths.
 
 2. **Clock Application:** Multiply the binary matrix by the Elastic Net coefficients from **Predictor_Genes.csv** and add the intercept (103.546).
 
 3. **Correction:** Run calculate_Bio_Age_correction from **biological_age_correction.py** to account for population survival curves and add a correction factor.
-**Correction** Kaplan–Meier survival curves will be generated for xol-1 and control groups to assess differences in lifespan.
+ 
+-**Output**: Final_Biological_Age_Results.csv
 
 ### **Phase 4: Statistical Significance (Anova T-Tests)**
 
 Run the following tests:
+
+- **Input**:Final_Biological_Age_Results.csv 
 
 - WT Embryo vs WT Larvae (L1) (Control)
 
@@ -140,7 +134,10 @@ Run the following tests:
 
 - We use Python's pingouin library v.0.3.3. to determine if the p-value < 0.05.
 
-**Correction** Statistical Analysis for comparisons between two groups, two-sample t-tests will be used. For comparisons involving three or more groups, one-way ANOVA will be performed, followed by Tukey post hoc tests to adjust for multiple comparisons. For lifespan analysis, Kaplan–Meier survival curves will be compared using the log-rank test.
+- **Output**: Final_Statistical_Analysis.txt
+
+### Flow chart of Workflow:
+
 
 <img width="292" height="490" alt="Screenshot 2026-04-27 at 11 36 43 PM" src="https://github.com/user-attachments/assets/fd30d14e-c281-40b9-89c0-cef3b73de10c" />
 
